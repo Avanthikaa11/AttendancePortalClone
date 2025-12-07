@@ -1,0 +1,233 @@
+:root {
+  --sidebar-bg: #1c1f26;
+  --accent-blue: #0d6fff;
+  --accent-green: #2f9c6a;
+  --card-bg: #fff;
+}
+
+/* MAIN LAYOUT */
+.employee-dashboard-root {
+  display: flex;
+  min-height: 100vh;
+  background: #f6f7fb;
+  font-family: Inter, sans-serif;
+}
+
+/* SIDEBAR */
+.ed-sidebar {
+  width: 240px;
+  background: var(--sidebar-bg);
+  color: #fff;
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+}
+
+.ed-title {
+  font-size: 22px;
+  font-weight: 700;
+  margin-bottom: 20px;
+}
+
+.ed-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.ed-item {
+  padding: 10px;
+  color: #d7d7d7;
+  border-radius: 8px;
+  text-decoration: none;
+}
+
+.ed-item:hover {
+  background: rgba(255,255,255,0.08);
+  color: #fff;
+}
+
+.ed-logout {
+  margin-top: auto;
+  padding: 10px;
+  border-radius: 8px;
+  background: #f05454;
+  border: 0;
+  color: #fff;
+  cursor: pointer;
+}
+
+/* MAIN CONTENT */
+.ed-main {
+  flex: 1;
+  padding: 30px;
+}
+
+.ed-header h1 {
+  font-size: 32px;
+  margin-bottom: 12px;
+}
+
+/* CARD */
+.ed-card {
+  background: var(--card-bg);
+  padding: 24px;
+  border-radius: 12px;
+  margin-bottom: 24px;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.07);
+}
+
+.btn.primary {
+  background: var(--accent-blue);
+  color: #fff;
+  border-radius: 8px;
+  padding: 10px 16px;
+  border: none;
+  cursor: pointer;
+}
+
+.ed-status {
+  margin-top: 12px;
+  font-weight: 600;
+  color: #1f2937;
+}
+
+/* ===========================
+   Force main/dashboard text to black
+   =========================== */
+
+/* Headings and card text */
+.ed-main h1,
+.ed-main h2,
+.ed-main h3,
+.ed-main h4,
+.ed-card h2,
+.ed-card p,
+.ed-recent-list p,
+.ed-recent-list .ed-date,
+.ed-recent-list .ed-sub,
+.ed-status,
+.ed-date,
+.ed-sub,
+.ed-title h1 {
+  color: #0b2236 !important; /* dark/black-ish */
+}
+
+/* Chart titles */
+.ed-chart-box h4 {
+  color: #0b2236 !important;
+}
+
+/* Table header and cells — make text black and keep header readable */
+.table th {
+  background: #f3f4f6 !important; /* light header background */
+  color: #0b2236 !important;
+  font-weight: 700;
+}
+
+.table td {
+  color: #0b2236 !important;
+}
+
+/* Links in table */
+.table a {
+  color: #0d6fff !important;
+}
+
+/* Make sure small muted text is also visible */
+.ed-sub,
+.sd-sub,
+.ed-recent-sub {
+  color: #475569 !important; /* muted dark */
+}
+
+/* Ensure any very-light text inside cards becomes visible */
+.ed-card,
+.ed-recent-list,
+.ed-chart-box,
+.ed-table {
+  color-scheme: light;
+}
+
+/* Responsive tweak - keep headings visible on small screens */
+@media (max-width: 1000px) {
+  .ed-main h1,
+  .ed-main h2,
+  .ed-main h3 { color: #0b2236 !important; }
+}
+
+/* RECENT */
+.ed-recent-list {
+  background: #fff;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.07);
+}
+
+.ed-recent-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 12px 0;
+  border-bottom: 1px solid #eee;
+}
+
+.ed-recent-item:last-child {
+  border-bottom: 0;
+}
+
+.ed-date {
+  font-weight: 700;
+  color: #1f2937;
+}
+
+.ed-sub {
+  color: #6b7280;
+  font-size: 14px;
+}
+
+.ed-success {
+  color: var(--accent-green);
+  font-weight: 700;
+}
+
+/* CHARTS */
+.ed-charts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px;
+  margin-top: 20px;
+}
+
+.ed-chart-box {
+  background: #fff;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.07);
+}
+
+/* TABLE */
+.ed-table {
+  margin-top: 30px;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+}
+
+.table th {
+  background: #111418;
+  color: #fff;
+  padding: 12px;
+}
+
+.table td {
+  padding: 12px;
+  border-bottom: 1px solid #eee;
+  color: #000;
+}
+
+.table tr:nth-child(even) {
+  background: #fafafa;
+}

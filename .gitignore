@@ -1,0 +1,61 @@
+#################################
+# Global Node / Express ignores
+#################################
+node_modules/
+**/node_modules/
+
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+logs/
+*.log
+*.out
+*.pid
+
+.env
+.env.local
+.env.development
+.env.production
+.env.test
+**/.env
+**/.env.*
+
+uploads/
+tmp/
+temp/
+
+# MySQL dumps
+*.sql
+*.sql.gz
+*.dump
+
+#################################
+# React app build and cache
+#################################
+client/build/
+client/.eslintcache
+client/.cache
+
+#################################
+# Backend build
+#################################
+server/dist/
+server/build/
+
+#################################
+# OS / Editor junk files
+#################################
+.DS_Store
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+.vscode/
+.idea/
+*.iml
+*.suo
+*.swp
+*.swo
+*.bak
+*.tmp

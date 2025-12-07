@@ -1,0 +1,187 @@
+/* AdminLogin.css - styles matching the screenshot
+   Place in src/pages/AdminLogin.css and import from AdminLogin.jsx
+*/
+
+:root{
+  --bg-left: #3b68ff;
+  --bg-right: #2a4ecf;
+  --card-bg: #ffffff;
+  --muted: #6b7280;
+  --accent: #1677ff;
+  --accent-2: #0b7edc;
+  --input-border: #e6edf6;
+  --shadow: 0 18px 50px rgba(10,30,80,0.18);
+  --radius: 8px;
+  --radius-big: 10px;
+  --max-width: 980px;
+}
+
+/* page background: blue gradient edges like screenshot */
+.admin-login-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+
+  background: linear-gradient(90deg, var(--bg-left) 0%, var(--bg-right) 100%);
+  /* subtle vignette so center card feels inset */
+  background-image:
+    radial-gradient(circle at 50% 10%, rgba(255,255,255,0.04), transparent 20%),
+    linear-gradient(90deg, var(--bg-left), var(--bg-right));
+  box-sizing: border-box;
+}
+
+/* main card */
+.admin-login-card {
+  width: 100%;
+  max-width: var(--max-width);
+  background: var(--card-bg);
+  border-radius: 10px;
+  padding: 42px 56px;
+  box-shadow: var(--shadow);
+  box-sizing: border-box;
+  color: #0b2540;
+}
+
+/* centered header area within the card */
+.admin-header {
+  text-align: center;
+  margin-bottom: 18px;
+}
+
+.admin-logo {
+  width: 72px;
+  height: 72px;
+  display: inline-block;
+  object-fit: contain;
+  margin-bottom: 14px;
+}
+
+.admin-title {
+  font-size: 30px;
+  margin: 4px 0 6px;
+  font-weight: 700;
+  color: #0b2540;
+}
+
+.admin-sub {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* form layout */
+.admin-form {
+  margin-top: 28px;
+  display: grid;
+  grid-template-columns: 1fr 420px; /* left column expands, right column optional for future widgets */
+  gap: 24px;
+}
+
+/* make single column on small screens */
+@media (max-width: 980px){
+  .admin-form { grid-template-columns: 1fr; padding: 0; }
+}
+
+/* left column holds the inputs */
+.admin-form-left {
+  width: 100%;
+}
+
+/* label + input styling */
+.admin-form label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: #334155;
+  margin-bottom: 8px;
+}
+
+.admin-form input[type="email"],
+.admin-form input[type="password"],
+.admin-form input[type="text"] {
+  width: 100%;
+  padding: 14px 16px;
+  border-radius: 8px;
+  border: 1px solid var(--input-border);
+  background: #fff;
+  font-size: 15px;
+  color: #0b2540;
+  box-sizing: border-box;
+  transition: box-shadow .18s ease, border-color .18s ease;
+}
+
+/* focus style (blue glow like screenshot) */
+.admin-form input:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 6px rgba(22,119,255,0.08);
+}
+
+/* small helper / error text */
+.admin-error {
+  margin-top: 8px;
+  font-size: 14px;
+  color: #c42323;
+  background: #fff4f4;
+  padding: 10px;
+  border-radius: 6px;
+  border: 1px solid #ffd5d5;
+}
+
+/* action area: sign in button */
+.admin-actions {
+  margin-top: 12px;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.admin-btn {
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  color: #041224;
+  font-weight: 700;
+  padding: 12px 20px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  font-size: 15px;
+  box-shadow: 0 10px 30px rgba(22,119,255,0.14);
+}
+
+.admin-btn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+/* small link area under form */
+.admin-footer {
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid #f1f5f9;
+  text-align: center;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.admin-footer a {
+  color: var(--accent);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+/* small screens: reduce padding and font sizes */
+@media (max-width: 520px) {
+  .admin-login-card {
+    padding: 28px 20px;
+    border-radius: 8px;
+  }
+  .admin-title { font-size: 22px; }
+  .admin-logo { width: 56px; height: 56px; }
+}
+
+/* Optional right column placeholder (keeps card width same as image) */
+.admin-form-right {
+  /* leave empty for now - used if you want a note, image, or CTA */
+}

@@ -1,0 +1,26 @@
+/* SelfieAttendance.css */
+.lp-container { max-width: 1150px; margin: 0 auto; padding: 20px; }
+.selfie-card {
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+  background: #fff;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.06);
+}
+.selfie-left { min-width: 440px; }
+.selfie-video {
+  width: 420px;
+  height: 315px;
+  background: #000;
+  border-radius: 8px;
+  object-fit: cover;
+  display: block;
+}
+.selfie-controls { margin-top: 12px; }
+.selfie-right { flex: 1; }
+.btn { padding: 10px 14px; border-radius: 8px; border: 0; cursor: pointer; }
+.btn.primary { background: linear-gradient(90deg,#1677ff,#00c2a8); color: #041224; font-weight:700; }
+.btn.ghost { background: transparent; border: 1px solid #e6eef6; color: #071428; }
+.hint { color: #6b7280; font-size: 13px; }
